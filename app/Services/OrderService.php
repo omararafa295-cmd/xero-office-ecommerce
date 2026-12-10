@@ -41,8 +41,9 @@ use Illuminate\Support\Str;
  * One behaviour change to be aware of (see the refactor report):
  * stock is now reserved as soon as the order is created, so an
  * online order that is abandoned at Paymob keeps its stock
- * reserved until releaseReservation() runs (failure paths) or a
- * future stale-reservation job releases it.
+ * reserved until releaseReservation() runs (failure paths) or the
+ * hourly `orders:release-stale-reservations` command releases
+ * reservations older than 1 hour.
  */
 class OrderService
 {
@@ -190,6 +191,21 @@ class OrderService
      * Give reserved stock and the cart back, e.g. when Paymob cannot
      * start the payment or reports it failed. No-op for orders that
      * were already finalised.
+     *
+     * Safe to call twice: inside the transaction the release is
+     * claimed exactly once by setting reservation_released_at, only
+     * where it is still null and the order is not finalised. A
+     * duplicate call (Paymob callback + webhook, or the hourly
+     * stale-reservation command running twice) claims 0 rows and
+     * returns without restoring the same stock a second time.
+     *
+     * NOTE: a plain status re-check cannot be this guard. The
+     * stale-reservation command claims orders by setting status to
+     * 'cancelled' *before* calling this method, while the Paymob
+     * failure paths call it with status still 'pending' — so neither
+     * status value can tell "claimed but not yet released" apart
+     * from "already released". The marker column is what makes the
+     * two call patterns agree.
      */
     public function releaseReservation(Order $order): void
     {
@@ -203,6 +219,16 @@ class OrderService
             $order->refresh()->loadMissing('items.product', 'user');
 
             if ($order->finalized_at) {
+                return;
+            }
+
+            $claimed = Order::query()
+                ->whereKey($order->id)
+                ->whereNull('finalized_at')
+                ->whereNull('reservation_released_at')
+                ->update(['reservation_released_at' => now()]);
+
+            if ($claimed === 0) {
                 return;
             }
 
