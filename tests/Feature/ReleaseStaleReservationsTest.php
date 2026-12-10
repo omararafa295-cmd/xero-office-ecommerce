@@ -141,4 +141,21 @@ class ReleaseStaleReservationsTest extends TestCase
         $this->assertSame(8, $this->product->fresh()->stock);
         $this->assertNull(Cart::where('user_id', $this->user->id)->first());
     }
+
+    public function test_released_order_is_no_longer_payable(): void
+    {
+        $order = $this->createAbandonedCardOrder();
+        $this->assertTrue($order->isPayable());
+
+        $order->update(['created_at' => now()->subHours(2)]);
+        $this->artisan('orders:release-stale-reservations')->assertExitCode(0);
+
+        $order = $order->fresh();
+        $this->assertFalse($order->isPayable());
+
+        $this->actingAs($this->user)
+            ->get(route('payments.paymob.retry', $order))
+            ->assertRedirect(route('my.orders'))
+            ->assertSessionHas('error');
+    }
 }

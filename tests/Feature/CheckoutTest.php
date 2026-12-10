@@ -198,4 +198,24 @@ class CheckoutTest extends TestCase
         $this->assertEquals($finalizedAt, $order->fresh()->finalized_at);
         Mail::assertSent(OrderConfirmation::class, 1);
     }
+
+    public function test_admin_can_delete_coupon(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $coupon = Coupon::create([
+            'code' => 'OLDCODE',
+            'type' => 'fixed',
+            'value' => 15,
+            'usage_limit' => 5,
+            'used_count' => 0,
+            'expires_at' => now()->addMonth(),
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.coupons.destroy', $coupon->id))
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $this->assertNull(Coupon::find($coupon->id));
+    }
 }

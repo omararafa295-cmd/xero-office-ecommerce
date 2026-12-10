@@ -100,7 +100,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     // مسارات إدارة الكوبونات (لوحة التحكم)
     Route::get('/coupons', [AdminCouponController::class, 'coupons'])->name('admin.coupons');
     Route::post('/coupons', [AdminCouponController::class, 'storeCoupon'])->name('admin.coupons.store');
-    Route::delete('/coupons/{id}', [AdminCouponController::class, 'destroyCoupon'])->name('admin.coupons.destroy');
+    Route::delete('/coupons/{coupon}', [AdminCouponController::class, 'destroyCoupon'])->name('admin.coupons.destroy');
 });
 
 // توجيه العميل لجوجل واستقبال بياناته بعد الموافقة
