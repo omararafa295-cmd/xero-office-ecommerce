@@ -55,6 +55,10 @@ class PaymobPaymentController extends Controller
             $this->markAsPaid($order, $request->query(), $transactionId);
             $checkoutController->finalizeOrder($order);
         } elseif ($success === false) {
+            // Stock was reserved when the order was created; give it
+            // (and the cart) back so the customer can retry.
+            $checkoutController->releaseReservation($order);
+
             $order->update([
                 'payment_status' => 'failed',
                 'payment_payload' => json_encode([
@@ -102,6 +106,10 @@ class PaymobPaymentController extends Controller
             $this->markAsPaid($order, $payload, $transactionId);
             $checkoutController->finalizeOrder($order);
         } elseif (!$success && !$pending) {
+            // Stock was reserved when the order was created; give it
+            // (and the cart) back so the customer can retry.
+            $checkoutController->releaseReservation($order);
+
             $order->update([
                 'payment_status' => 'failed',
                 'payment_payload' => json_encode($payload, JSON_UNESCAPED_UNICODE),

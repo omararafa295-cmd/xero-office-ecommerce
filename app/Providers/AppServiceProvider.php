@@ -2,9 +2,13 @@
 
 namespace App\Providers;
 
+use App\Listeners\MergeGuestCart;
 use App\Models\Category;
 use App\Models\Favorite;
+use App\Services\CartService;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,27 +27,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Move a guest session cart into the DB cart on any login.
+        Event::listen(Login::class, MergeGuestCart::class);
+
         View::composer('*', function ($view) {
             $navCategories = cache()->remember('nav_categories', now()->addMinutes(30), fn () => Category::orderBy('name_en')->get());
 
-            $cartCount = 0;
-            $favCount = 0;
-
-            if (Auth::check()) {
-                $user = Auth::user();
-                $cart = $user->cart;
-
-                if ($cart) {
-                    $cartCount = $cart->items->sum('quantity');
-                }
-
-                $favCount = Favorite::where('user_id', $user->id)->count();
-            } else {
-                $sessionCart = session()->get('cart', []);
-                if (is_array($sessionCart)) {
-                    $cartCount = array_sum(array_column($sessionCart, 'quantity'));
-                }
-            }
+            $user = Auth::user();
+            $cartCount = app(CartService::class)->count($user);
+            $favCount = $user ? Favorite::where('user_id', $user->id)->count() : 0;
 
             $view->with([
                 'navCategories' => $navCategories,

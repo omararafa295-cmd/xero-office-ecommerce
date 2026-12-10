@@ -18,6 +18,7 @@ class Order extends Model
         return [
             'paid_at' => 'datetime',
             'finalized_at' => 'datetime',
+            'reservation_released_at' => 'datetime',
         ];
     }
 
@@ -47,7 +48,10 @@ class Order extends Model
 
     public function isPayable(): bool
     {
-        return $this->isOnlinePayment() && $this->payment_status !== 'paid';
+        return $this->isOnlinePayment()
+            && $this->payment_status !== 'paid'
+            && $this->status !== 'cancelled'
+            && $this->reservation_released_at === null;
     }
 
     // علاقة الطلب بالعناصر اللي جواه

@@ -43,17 +43,7 @@
                         </td>
                         <td class="p-5 font-black text-red-600 text-center">{{ $order->total_amount }} ج.م</td>
                         <td class="p-5 text-center">
-                            @if($order->status == 'pending')
-                                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-lg text-xs font-bold border border-yellow-200">قيد الانتظار</span>
-                            @elseif($order->status == 'processing')
-                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-lg text-xs font-bold border border-blue-200">جاري التجهيز</span>
-                            @elseif($order->status == 'shipped')
-                                <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-lg text-xs font-bold border border-purple-200">تم الشحن</span>
-                            @elseif($order->status == 'delivered')
-                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-lg text-xs font-bold border border-green-200">مكتمل</span>
-                            @else
-                                <span class="px-3 py-1 bg-red-100 text-red-800 rounded-lg text-xs font-bold border border-red-200">ملغي</span>
-                            @endif
+                            <x-order-status-badge :status="$order->status" />
                         </td>
                         <td class="p-5 text-center">
                             <a href="{{ route('admin.orders.show', $order->id) }}" class="inline-flex items-center justify-center w-10 h-10 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-red-600 hover:text-white rounded-xl transition-all shadow-sm">
