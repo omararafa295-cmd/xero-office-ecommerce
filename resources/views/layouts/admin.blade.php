@@ -28,9 +28,12 @@
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300 flex h-screen overflow-hidden">
 
+    <!-- خلفية مظلمة للموبايل عند فتح القائمة -->
+    <div id="admin-sidebar-backdrop" onclick="toggleAdminSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
     <!-- الـ Sidebar الأساسي -->
-    <aside class="w-64 bg-white dark:bg-gray-800 border-l border-gray-100 dark:border-gray-700 flex flex-col shadow-sm transition-colors z-20">
-        <div class="h-20 flex items-center justify-center border-b border-gray-100 dark:border-gray-700">
+    <aside id="admin-sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-white dark:bg-gray-800 border-l border-gray-100 dark:border-gray-700 flex flex-col shadow-xl lg:shadow-sm transition-transform duration-300 transform translate-x-full lg:translate-x-0 lg:static">
+        <div class="h-20 flex items-center justify-between px-4 lg:justify-center border-b border-gray-100 dark:border-gray-700">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2" dir="ltr">
                 <img src="{{ asset('images/logo.png') }}" class="h-9 w-auto" alt="Logo">
                 <div class="flex flex-col justify-center leading-none mt-1 text-left">
@@ -38,6 +41,9 @@
                     <span class="text-gray-400 dark:text-gray-500 text-[10px] font-black tracking-[0.2em]">ADMIN</span>
                 </div>
             </a>
+            <button type="button" onclick="toggleAdminSidebar(false)" class="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700" aria-label="إغلاق القائمة">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
         </div>
 
         <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
@@ -95,8 +101,13 @@
 
     <!-- المحتوى الرئيسي + الهيدر العلوي -->
     <div class="flex-1 flex flex-col overflow-hidden bg-gray-50 dark:bg-gray-900/50 transition-colors relative">
-        <header class="h-20 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-8 z-50 transition-colors">
-            <h2 class="text-xl font-black text-gray-800 dark:text-white">@yield('title', 'لوحة التحكم')</h2>
+        <header class="h-20 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-4 sm:px-8 z-30 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="toggleAdminSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition" aria-label="فتح القائمة">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <h2 class="text-lg sm:text-xl font-black text-gray-800 dark:text-white truncate">@yield('title', 'لوحة التحكم')</h2>
+            </div>
             
             <div class="flex items-center gap-4">
                 
@@ -164,19 +175,34 @@
                 </button>
 
                 <!-- بروفايل المستخدم -->
-                <div class="flex items-center gap-3 bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-600">
+                <div class="flex items-center gap-2 sm:gap-3 bg-gray-100 dark:bg-gray-700 px-2.5 sm:px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-600">
                     <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
-                    <span class="font-bold text-sm text-gray-700 dark:text-gray-200">{{ auth()->user()->name }}</span>
+                    <span class="hidden sm:inline font-bold text-sm text-gray-700 dark:text-gray-200">{{ auth()->user()->name }}</span>
                 </div>
 
             </div>
         </header>
 
-        <main class="flex-1 overflow-x-hidden overflow-y-auto p-8 z-0">
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-8 z-0">
             @yield('content')
         </main>
     </div>
+
+    <script>
+        function toggleAdminSidebar(open) {
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.getElementById('admin-sidebar-backdrop');
+            if (!sidebar || !backdrop) return;
+            if (open) {
+                sidebar.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+    </script>
 </body>
 </html>
