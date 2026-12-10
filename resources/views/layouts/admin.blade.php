@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,7 +26,7 @@
         body { font-family: 'Tajawal', sans-serif; }
     </style>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300 flex h-screen overflow-hidden">
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300 flex h-screen w-full overflow-hidden">
 
     <!-- خلفية مظلمة للموبايل عند فتح القائمة -->
     <div id="admin-sidebar-backdrop" onclick="toggleAdminSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
@@ -100,7 +100,7 @@
     </aside>
 
     <!-- المحتوى الرئيسي + الهيدر العلوي -->
-    <div class="flex-1 flex flex-col overflow-hidden bg-gray-50 dark:bg-gray-900/50 transition-colors relative">
+    <div class="flex-1 min-w-0 flex flex-col overflow-hidden bg-gray-50 dark:bg-gray-900/50 transition-colors relative">
         <header class="h-20 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-4 sm:px-8 z-30 transition-colors">
             <div class="flex items-center gap-3 min-w-0">
                 <button type="button" onclick="toggleAdminSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition" aria-label="فتح القائمة">
@@ -134,7 +134,7 @@
 
                     <!-- دروب داون الإشعارات (بتظهر لما تعمل Hover) -->
                     @if($lowStockCount > 0)
-                    <div class="absolute left-0 top-full mt-2 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden">
+                    <div class="absolute left-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden">
                         
                         <!-- رأس القائمة -->
                         <div class="p-4 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 flex justify-between items-center">
@@ -185,7 +185,7 @@
             </div>
         </header>
 
-        <main class="flex-1 overflow-x-hidden overflow-y-auto p-4 sm:p-8 z-0">
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-6 md:p-8 z-0">
             @yield('content')
         </main>
     </div>

@@ -4,9 +4,9 @@
 @section('content')
 <div class="max-w-7xl mx-auto space-y-8">
     
-    <div class="bg-gradient-to-r from-red-600 to-red-800 rounded-3xl p-8 text-white shadow-lg flex items-center justify-between overflow-hidden relative">
+    <div class="bg-gradient-to-r from-red-600 to-red-800 rounded-3xl p-5 sm:p-8 text-white shadow-lg flex items-center justify-between overflow-hidden relative">
         <div class="relative z-10">
-            <h1 class="text-3xl font-black mb-2">أهلاً بك يا {{ auth()->user()->name }}! </h1>
+            <h1 class="text-2xl sm:text-3xl font-black mb-2">أهلاً بك يا {{ auth()->user()->name }}! </h1>
             <p class="text-red-100 font-bold">هذه نظرة سريعة على أداء متجر Xero Office.</p>
         </div>
         <i class="fa-solid fa-chart-line text-9xl absolute left-10 opacity-20 transform -rotate-12"></i>
@@ -65,7 +65,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-4 mb-8">
         
         <!-- كارت أحدث الطلبات -->
-        <div class="lg:col-span-2 bg-white dark:bg-[#1e293b] rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700/60 overflow-hidden transition-colors">
+        <div class="lg:col-span-2 min-w-0 bg-white dark:bg-[#1e293b] rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700/60 overflow-hidden transition-colors">
             
             <!-- الهيدر -->
             <div class="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700/60">

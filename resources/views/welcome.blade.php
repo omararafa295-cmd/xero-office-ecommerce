@@ -62,33 +62,33 @@
 <div class="max-w-7xl mx-auto px-4 mb-10 md:mb-16 relative z-20" data-aos="fade-up" data-aos-delay="300">
     <div class="bg-white dark:bg-gray-800 rounded-2xl md:rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 p-5 md:p-8">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 divide-x divide-x-reverse divide-gray-100 dark:divide-gray-700" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
-            <div class="flex flex-col items-center text-center group">
-                <div class="w-12 h-12 md:w-14 md:h-14 bg-red-50 dark:bg-gray-700 rounded-full flex items-center justify-center text-red-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-truck-fast text-xl md:text-2xl"></i>
+            <div class="flex flex-col items-center text-center group px-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-red-50 to-red-100/70 dark:from-red-900/30 dark:to-gray-800 rounded-2xl flex items-center justify-center text-red-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:from-red-600 group-hover:to-red-700 group-hover:text-white transition-all duration-300 shadow-sm ring-1 ring-red-100 dark:ring-red-900/40">
+                    <svg class="w-7 h-7 md:w-8 md:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <h4 class="font-black text-gray-900 dark:text-white text-sm sm:text-base md:text-lg mb-1">{{ __('شحن سريع') }}</h4>
                 <p class="text-xs sm:text-sm font-bold text-gray-500">{{ __('استلم شحنتك خلال 3 أيام عمل') }}</p>
             </div>
             
-            <div class="flex flex-col items-center text-center group">
-                <div class="w-12 h-12 md:w-14 md:h-14 bg-blue-50 dark:bg-gray-700 rounded-full flex items-center justify-center text-blue-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-rotate-left text-xl md:text-2xl"></i>
+            <div class="flex flex-col items-center text-center group px-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-blue-50 to-blue-100/70 dark:from-blue-900/30 dark:to-gray-800 rounded-2xl flex items-center justify-center text-blue-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:from-blue-600 group-hover:to-blue-700 group-hover:text-white transition-all duration-300 shadow-sm ring-1 ring-blue-100 dark:ring-blue-900/40">
+                    <svg class="w-7 h-7 md:w-8 md:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="m9 12 2 2 4-4"/></svg>
                 </div>
                 <h4 class="font-black text-gray-900 dark:text-white text-sm sm:text-base md:text-lg mb-1">{{ __('إرجاع مجاني') }}</h4>
                 <p class="text-xs sm:text-sm font-bold text-gray-500">{{ __('إرجاع مجانى فى حالة التلفيات') }}</p>
             </div>
             
-            <div class="flex flex-col items-center text-center group">
-                <div class="w-12 h-12 md:w-14 md:h-14 bg-green-50 dark:bg-gray-700 rounded-full flex items-center justify-center text-green-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:bg-green-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-headset text-xl md:text-2xl"></i>
+            <div class="flex flex-col items-center text-center group px-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-emerald-50 to-emerald-100/70 dark:from-emerald-900/30 dark:to-gray-800 rounded-2xl flex items-center justify-center text-emerald-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:from-emerald-600 group-hover:to-emerald-700 group-hover:text-white transition-all duration-300 shadow-sm ring-1 ring-emerald-100 dark:ring-emerald-900/40">
+                    <svg class="w-7 h-7 md:w-8 md:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
                 </div>
                 <h4 class="font-black text-gray-900 dark:text-white text-sm sm:text-base md:text-lg mb-1">{{ __('خدمة العملاء') }}</h4>
                 <p class="text-xs sm:text-sm font-bold text-gray-500">{{ __('دعم مجاني على مدار الساعة') }}</p>
             </div>
             
-            <div class="flex flex-col items-center text-center group">
-                <div class="w-12 h-12 md:w-14 md:h-14 bg-purple-50 dark:bg-gray-700 rounded-full flex items-center justify-center text-purple-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                    <i class="fa-solid fa-credit-card text-xl md:text-2xl"></i>
+            <div class="flex flex-col items-center text-center group px-2">
+                <div class="w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-purple-50 to-purple-100/70 dark:from-purple-900/30 dark:to-gray-800 rounded-2xl flex items-center justify-center text-purple-600 mb-3 md:mb-4 group-hover:scale-110 group-hover:from-purple-600 group-hover:to-purple-700 group-hover:text-white transition-all duration-300 shadow-sm ring-1 ring-purple-100 dark:ring-purple-900/40">
+                    <svg class="w-7 h-7 md:w-8 md:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M7 15h4"/></svg>
                 </div>
                 <h4 class="font-black text-gray-900 dark:text-white text-sm sm:text-base md:text-lg mb-1">{{ __('الدفع') }}</h4>
                 <p class="text-xs sm:text-sm font-bold text-gray-500">{{ __('طرق دفع تناسب الجميع') }}</p>

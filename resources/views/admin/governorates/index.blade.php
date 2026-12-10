@@ -35,8 +35,9 @@
         </div>
 
         <!-- قائمة المحافظات -->
-        <div class="lg:col-span-2">
+        <div class="lg:col-span-2 min-w-0">
             <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <div class="overflow-x-auto">
                 <table class="w-full text-right">
                     <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-700 dark:text-gray-300">
                         <tr>
@@ -69,6 +70,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
                 @if($governorates->isEmpty())
                     <div class="p-10 text-center text-gray-400">لا يوجد محافظات مضافة بعد.</div>
                 @endif
