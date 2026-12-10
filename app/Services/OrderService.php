@@ -87,6 +87,12 @@ class OrderService
 
             $governorate = Governorate::findOrFail($data['governorate']);
             $subtotal = (float) $cart->total;
+            // Re-validate the session coupon against the database:
+            // CouponController::apply() checked it when it was applied,
+            // but it may have expired or hit its usage limit since
+            // then, and the session value itself is client-influenced.
+            // An invalid/expired coupon discounts nothing.
+            $sessionCoupon = $this->resolveCoupon($sessionCoupon);
             $discount = $this->pricing->discountFor($sessionCoupon, $subtotal);
             $couponCode = $this->pricing->couponCode($sessionCoupon);
             $totalAmount = $this->pricing->total($subtotal, $discount, (float) $governorate->shipping_cost);
@@ -125,6 +131,21 @@ class OrderService
 
             return $order->load('items.product', 'user');
         });
+    }
+
+    /**
+     * Return the session coupon only if a matching coupon still
+     * exists in the database and is still valid; otherwise null.
+     */
+    protected function resolveCoupon(?array $sessionCoupon): ?array
+    {
+        if ($sessionCoupon === null || empty($sessionCoupon['code'])) {
+            return null;
+        }
+
+        $coupon = Coupon::where('code', $sessionCoupon['code'])->first();
+
+        return $coupon && $coupon->isValid() ? $sessionCoupon : null;
     }
 
     /**
