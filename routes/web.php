@@ -83,22 +83,21 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/customers', [AdminController::class, 'customers'])->name('admin.customers');
     // عرض كل الطلبات
     Route::get('/orders', [AdminController::class, 'orders'])->name('admin.orders.index');
+    // مسار تصدير الطلبات لإكسيل — قبل /orders/{id} حتى لا يلتقطها كمعرّف طلب
+    Route::get('/orders/export', [App\Http\Controllers\AdminController::class, 'exportOrders'])->name('admin.orders.export');
     // إدارة الطلبات
     Route::get('/orders/{id}', [AdminController::class, 'showOrder'])->name('admin.orders.show');
     Route::get('/orders/{id}/print', [AdminController::class, 'printInvoice'])->name('admin.orders.print');
     // مسار تحديث الحالة
     Route::put('/orders/{id}/status', [AdminController::class, 'updateStatus'])->name('admin.orders.update_status');
-    
-    Route::get('/admin/products/low-stock', [App\Http\Controllers\AdminController::class, 'lowStock'])->name('admin.products.low_stock');
+
+    Route::get('/products/low-stock', [App\Http\Controllers\AdminController::class, 'lowStock'])->name('admin.products.low_stock');
     // إدارة المنتجات
     Route::resource('products', ProductController::class);
     // إدارة الأقسام
     Route::resource('categories', CategoryController::class);
     // إدارة المحافظات وأسعار الشحن
     Route::resource('governorates', GovernorateController::class);
-    // مسار تصدير الطلبات لإكسيل
-    Route::get('/admin/orders/export', [App\Http\Controllers\AdminController::class, 'exportOrders'])->name('admin.orders.export');
-    Route::get('/admin/coupons', [App\Http\Controllers\AdminController::class, 'coupons'])->name('admin.coupons');
 
     // مسارات إدارة الكوبونات (لوحة التحكم)
     Route::get('/coupons', [App\Http\Controllers\AdminController::class, 'coupons'])->name('admin.coupons');
