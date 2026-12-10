@@ -14,11 +14,10 @@ class UpdateOrderStatusRequest extends FormRequest
     /**
      * Rules copied unchanged from Admin\OrderController::updateStatus().
      *
-     * NOTE: 'delivered' is accepted here (as before) even though the
-     * orders.status enum migration only lists
-     * pending/processing/shipped/completed/cancelled. That mismatch
-     * predates this refactor; do not "fix" it by silently changing
-     * the accepted statuses — see the refactor report.
+     * The orders.status enum used to list 'completed' instead of
+     * 'delivered' — fixed by migration
+     * 2026_12_10_100002, which makes the enum match the statuses
+     * the app actually uses (and removes the dead 'completed').
      */
     public function rules(): array
     {
