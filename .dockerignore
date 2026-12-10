@@ -1,0 +1,13 @@
+/vendor
+/node_modules
+/.git
+/.env
+/tmp
+/public/hot
+/public/storage
+/storage/*.key
+/storage/logs/*.log
+/database/*.sqlite
+/database/*.sqlite-journal
+.DS_Store
+Thumbs.db
