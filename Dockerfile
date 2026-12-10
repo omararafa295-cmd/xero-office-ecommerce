@@ -5,7 +5,7 @@ COPY package*.json ./
 RUN npm ci
 COPY resources ./resources
 COPY public ./public
-COPY vite.config.js ./
+COPY vite.config.js tailwind.config.js postcss.config.js ./
 RUN npm run build
 
 # Stage 2: PHP 8.2 + Apache

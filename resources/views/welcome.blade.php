@@ -208,7 +208,7 @@
                     </form>
                 </div>
                 <a href="{{ route('product.show', $product->id) }}" class="relative h-48 sm:h-56 overflow-hidden block bg-gray-50 dark:bg-gray-900/80 p-3 sm:p-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-center">
-                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ app()->getLocale() == 'ar' ? $product->name_ar : $product->name_en }}" class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                    <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('images/hero-printer.png') }}" alt="{{ app()->getLocale() == 'ar' ? $product->name_ar : $product->name_en }}" class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-500">
                 </a>
                 <div class="p-4 sm:p-6 flex flex-col flex-grow">
                     <span class="text-xs font-bold text-gray-400 dark:text-gray-500 mb-2">
