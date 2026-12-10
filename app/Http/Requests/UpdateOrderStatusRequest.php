@@ -12,7 +12,7 @@ class UpdateOrderStatusRequest extends FormRequest
     }
 
     /**
-     * Rules copied unchanged from AdminController::updateStatus().
+     * Rules copied unchanged from Admin\OrderController::updateStatus().
      *
      * NOTE: 'delivered' is accepted here (as before) even though the
      * orders.status enum migration only lists

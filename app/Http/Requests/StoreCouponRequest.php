@@ -12,7 +12,7 @@ class StoreCouponRequest extends FormRequest
     }
 
     /**
-     * Rules copied unchanged from AdminController::storeCoupon().
+     * Rules copied unchanged from Admin\CouponController::storeCoupon().
      * The code is upper-cased in the controller, as before, so the
      * unique check still runs against the raw submitted value.
      */
