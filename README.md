@@ -74,9 +74,21 @@ php artisan serve
 🌍 Visit http://localhost:8000 in your browser to see the application running
 ```
 
+**Create the admin account:**
+```bash
+php artisan db:seed --class=AdminSeeder
+```
+The admin email/password come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`
+(default email: `admin@xero.com`). If `ADMIN_PASSWORD` is not set, the
+seeder generates a random 16-character password and prints it to the console
+once — log in with it and change it immediately. Re-running the seeder
+without `ADMIN_PASSWORD` set never changes the existing admin password.
+
 **Run the tests:**
 ```bash
 php artisan test
 php artisan test --filter=CheckoutTest   # cash checkout, stock, coupons, finalize idempotency
 php artisan test --filter=CartMergeTest  # guest cart merges into the DB cart on login
+php artisan test --filter=ReleaseStaleReservationsTest  # hourly stale-reservation release
+php artisan test --filter=OrderStatusTest  # admin can set 'delivered'; 'completed' is gone
 ```
