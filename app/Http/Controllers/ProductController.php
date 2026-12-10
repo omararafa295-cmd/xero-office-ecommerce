@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Favorite;
@@ -21,30 +23,22 @@ class ProductController extends Controller
         return view('admin.products.create', compact('categories'));
     }
 
-    public function store(Request $request) {
-        $request->validate([
-            'name_ar' => 'required|string|max:255',
-            'name_en' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
-            'old_price' => 'nullable|numeric|gt:price',
-            'price' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0',
-            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
-        ]);
+    public function store(StoreProductRequest $request) {
+        $validated = $request->validated();
 
         $imagePath = $request->file('image')->store('products', 'public');
 
         Product::create([
-            'name_ar' => $request->name_ar,
-            'name_en' => $request->name_en,
-            'slug' => Str::slug($request->name_en),
-            'description_ar' => $request->description_ar,
-            'description_en' => $request->description_en,
-            'category_id' => $request->category_id,
-            'price' => $request->price,
-            'stock' => $request->stock,
+            'name_ar' => $validated['name_ar'],
+            'name_en' => $validated['name_en'],
+            'slug' => Str::slug($validated['name_en']),
+            'description_ar' => $validated['description_ar'] ?? null,
+            'description_en' => $validated['description_en'] ?? null,
+            'category_id' => $validated['category_id'] ?? null,
+            'price' => $validated['price'],
+            'stock' => $validated['stock'],
             'image' => $imagePath,
-            'old_price' => $request->old_price,
+            'old_price' => $validated['old_price'] ?? null,
         ]);
 
         return redirect()->route('products.index')->with('success', 'تم إضافة المنتج!');
@@ -55,27 +49,19 @@ class ProductController extends Controller
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
-    public function update(Request $request, Product $product) {
-        $request->validate([
-            'name_ar' => 'required|string|max:255',
-            'name_en' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
-            'price' => 'required|numeric|min:0',
-            'old_price' => 'nullable|numeric|gt:price',
-            'stock' => 'required|integer|min:0',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-        ]);
+    public function update(UpdateProductRequest $request, Product $product) {
+        $validated = $request->validated();
 
         $data = [
-            'name_ar' => $request->name_ar,
-            'name_en' => $request->name_en,
-            'slug' => Str::slug($request->name_en),
-            'description_ar' => $request->description_ar,
-            'description_en' => $request->description_en,
-            'category_id' => $request->category_id,
-            'price' => $request->price,
-            'old_price' => $request->old_price,
-            'stock' => $request->stock,
+            'name_ar' => $validated['name_ar'],
+            'name_en' => $validated['name_en'],
+            'slug' => Str::slug($validated['name_en']),
+            'description_ar' => $validated['description_ar'] ?? null,
+            'description_en' => $validated['description_en'] ?? null,
+            'category_id' => $validated['category_id'] ?? null,
+            'price' => $validated['price'],
+            'old_price' => $validated['old_price'] ?? null,
+            'stock' => $validated['stock'],
         ];
 
         if ($request->hasFile('image')) {

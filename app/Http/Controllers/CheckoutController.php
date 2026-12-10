@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CheckoutRequest;
 use App\Mail\OrderConfirmation;
 use App\Models\Coupon;
 use App\Models\Governorate;
@@ -74,17 +75,8 @@ class CheckoutController extends Controller
         ));
     }
 
-    public function store(Request $request, PaymobService $paymobService): RedirectResponse
+    public function store(CheckoutRequest $request, PaymobService $paymobService): RedirectResponse
     {
-        $request->validate([
-            'phone' => 'required|string|max:20',
-            'governorate' => 'required|exists:governorates,id',
-            'address' => 'required|string|max:255',
-            'notes' => 'nullable|string|max:1000',
-            'payment_method' => 'required|in:cash,card,wallet',
-            'wallet_number' => 'nullable|required_if:payment_method,wallet|string|max:20',
-        ]);
-
         if (
             ($request->payment_method === 'card' && !$paymobService->isMethodConfigured('card'))
             || ($request->payment_method === 'wallet' && !$paymobService->isMethodConfigured('wallet'))

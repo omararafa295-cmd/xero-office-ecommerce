@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCouponRequest;
+use App\Http\Requests\UpdateOrderStatusRequest;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -113,17 +115,13 @@ public function index(Request $request)
         $order = Order::with(['items', 'user'])->findOrFail($id);
         return view('admin.orders.invoice', compact('order'));
     }
-    public function updateStatus(Request $request, $id)
+    public function updateStatus(UpdateOrderStatusRequest $request, $id)
 {
     $order = Order::findOrFail($id);
-    
-    $request->validate([
-        'status' => 'required|in:pending,processing,shipped,delivered,cancelled',
-    ]);
 
     // حفظ الحالة القديمة عشان نعرف هي اتغيرت ولا لأ
     $oldStatus = $order->status;
-    $newStatus = $request->status; // ('shipped' مثلاً)
+    $newStatus = $request->validated()['status']; // ('shipped' مثلاً)
 
     // تحديث الحالة في الداتا بيز
     $order->status = $newStatus;
@@ -178,22 +176,16 @@ public function lowStock()
     /**
      * Store a newly created coupon in storage.
      */
-    public function storeCoupon(Request $request)
+    public function storeCoupon(StoreCouponRequest $request)
     {
-        $request->validate([
-            'code' => 'required|string|max:255|unique:coupons,code',
-            'type' => 'required|in:fixed,percent',
-            'value' => 'required|numeric|min:0',
-            'usage_limit' => 'nullable|integer|min:1',
-            'expires_at' => 'nullable|date|after_or_equal:today',
-        ]);
+        $validated = $request->validated();
 
         Coupon::create([
-            'code' => strtoupper($request->code), // Convert code to uppercase for consistency
-            'type' => $request->type,
-            'value' => $request->value,
-            'usage_limit' => $request->usage_limit,
-            'expires_at' => $request->expires_at,
+            'code' => strtoupper($validated['code']), // Convert code to uppercase for consistency
+            'type' => $validated['type'],
+            'value' => $validated['value'],
+            'usage_limit' => $validated['usage_limit'] ?? null,
+            'expires_at' => $validated['expires_at'] ?? null,
         ]);
 
         return redirect()->back()->with('success', 'تم إضافة الكوبون بنجاح! ✅');
