@@ -12,7 +12,7 @@ class AdminSeeder extends Seeder
     /**
      * Create (or update) the admin account.
      *
-     * The password used to be hardcoded as 'password123' in this
+     * The password used to be hardcoded to a weak default in this
      * file, which is in the public repo — anyone could log in as
      * admin. It now comes from the environment:
      *
