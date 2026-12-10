@@ -39,13 +39,21 @@ A modern, full-featured E-commerce platform built from scratch to provide a seam
 
 ## 🛠️ Tech Stack & Architecture
 
-* **Backend:** Laravel 11.x, PHP 8.x
+* **Backend:** Laravel 12.x, PHP 8.2
 * **Frontend:** Blade Templates, Tailwind CSS (Utility-first framework), JavaScript (ES6)
-* **Database:** MySQL with Eloquent ORM & Pivot tables
+* **Database:** MySQL with Eloquent ORM & Pivot tables (see the note below — `.env.example` defaults to SQLite for a quick local demo)
 * **Packages/Tools:** 
   * `maatwebsite/excel` (For spreadsheet exports)
   * `Chart.js` (For data visualization)
-* **Architecture:** MVC (Model-View-Controller), Service-oriented logic for dashboard metrics, Mailables for SMTP email handling.
+* **Architecture:** MVC (Model-View-Controller) with thin controllers and service classes:
+  * **Services** (`app/Services/`): `PaymobService` (payment intentions), `PricingService` (subtotal / coupon discount / shipping / total in one place), `CartService` (the single owner of cart logic — DB cart for logged-in users, session cart for guests, and merging the guest cart on login), `OrderService` (order creation + finalisation).
+  * **Checkout safety:** `OrderService::createFromCart()` locks the product rows with `lockForUpdate()`, re-checks stock under the lock, creates the order + items, decrements stock and clears the cart in **one** `DB::transaction`. `finalize()` is idempotent via `finalized_at`, so the Paymob callback and webhook can both call it. If an online payment cannot start or is reported failed, `releaseReservation()` gives the stock and the cart back.
+  * **Form Requests** (`app/Http/Requests/`): `CheckoutRequest`, `StoreProductRequest`, `UpdateProductRequest`, `StoreCouponRequest`, `UpdateOrderStatusRequest` — validation lives here, not in controllers.
+  * **Admin controllers** (`app/Http/Controllers/Admin/`): `DashboardController`, `OrderController`, `CouponController`, `CustomerController`, `InventoryController` (one responsibility each).
+  * **Login:** `App\Listeners\MergeGuestCart` listens to the `Login` event and merges a guest session cart into the user's DB cart.
+  * Mailables for SMTP email handling.
+
+> **Database note:** `.env.example` ships with `DB_CONNECTION=sqlite` so the project runs locally with no MySQL server, while this README (and the original setup) describes MySQL. For production, set `DB_CONNECTION=mysql` with real `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` values. Tests always use SQLite in-memory (see `phpunit.xml`).
 
 ---
 
@@ -64,3 +72,11 @@ php artisan storage:link
 php artisan serve
 
 🌍 Visit http://localhost:8000 in your browser to see the application running
+```
+
+**Run the tests:**
+```bash
+php artisan test
+php artisan test --filter=CheckoutTest   # cash checkout, stock, coupons, finalize idempotency
+php artisan test --filter=CartMergeTest  # guest cart merges into the DB cart on login
+```
